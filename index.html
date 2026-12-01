@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusConnect helps students discover and manage college events.">
+  <title>CampusConnect | College Event Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CampusConnect home"><span class="brand-mark">C</span><span>campus<span class="brand-light">connect</span></span></a>
+      <p class="nav-label">MENU</p>
+      <nav>
+        <a class="nav-link active" href="#discover"><span>⌂</span> Discover events</a>
+        <a class="nav-link" href="#my-events"><span>▣</span> My registrations <b id="navCount">0</b></a>
+        <a class="nav-link" href="#create"><span>＋</span> Create event</a>
+      </nav>
+      <div class="sidebar-card">
+        <div class="sparkle">✦</div>
+        <h3>Make campus memories.</h3>
+        <p>Find your people. Try something new. Be part of the action.</p>
+        <a href="#discover">Explore events <span>→</span></a>
+      </div>
+      <div class="profile">
+        <div class="avatar">S</div>
+        <div><strong>Student</strong><small>Campus member</small></div>
+        <span class="dots">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><span class="eyebrow">YOUR CAMPUS, YOUR COMMUNITY</span><h1>Discover what’s <span>happening.</span></h1></div>
+        <button class="primary-btn" id="topCreateBtn">＋ Create event</button>
+      </header>
+
+      <section class="welcome-banner">
+        <div class="banner-copy">
+          <span class="banner-tag">CAMPUS LIFE STARTS HERE</span>
+          <h2>There’s more to<br>college than classes.</h2>
+          <p>Explore workshops, competitions, cultural fests and meetups happening around you.</p>
+          <a href="#eventGrid" class="banner-btn">Find your next event <span>→</span></a>
+        </div>
+        <div class="banner-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="art-card card-back">✦<small>CREATE</small></div>
+          <div class="art-card card-front"><span>✺</span><strong>GOOD<br>VIBES</strong><small>ONLY</small></div>
+          <div class="art-dot dot-one"></div><div class="art-dot dot-two"></div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="Event statistics">
+        <div class="stat-card"><span class="stat-icon purple">▦</span><div><strong id="totalEvents">0</strong><small>Upcoming events</small></div></div>
+        <div class="stat-card"><span class="stat-icon orange">♧</span><div><strong id="totalCategories">0</strong><small>Event categories</small></div></div>
+        <div class="stat-card"><span class="stat-icon green">✓</span><div><strong id="myTotal">0</strong><small>Your registrations</small></div></div>
+      </section>
+
+      <section class="events-section" id="discover">
+        <div class="section-heading"><div><span class="eyebrow">WHAT'S ON</span><h2>Explore events</h2></div><span class="result-count" id="resultCount">0 events</span></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search events, clubs or keywords..." aria-label="Search events"></label>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option><option>Technology</option><option>Culture</option><option>Sports</option><option>Workshop</option><option>Music</option></select>
+          <select id="sortFilter" aria-label="Sort events"><option value="soonest">Sort: Soonest</option><option value="popular">Most popular</option></select>
+        </div>
+        <div class="category-pills" id="categoryPills">
+          <button class="pill selected" data-category="All">All events</button>
+          <button class="pill" data-category="Technology">Technology</button>
+          <button class="pill" data-category="Culture">Culture</button>
+          <button class="pill" data-category="Sports">Sports</button>
+          <button class="pill" data-category="Workshop">Workshops</button>
+          <button class="pill" data-category="Music">Music</button>
+        </div>
+        <div class="event-grid" id="eventGrid"></div>
+        <div class="empty-state hidden" id="emptyState"><div>⌕</div><h3>No events found</h3><p>Try a different search or category.</p><button class="outline-btn" id="clearFilters">Clear filters</button></div>
+      </section>
+
+      <section class="my-events-section" id="my-events">
+        <div class="section-heading"><div><span class="eyebrow">SAVED FOR YOU</span><h2>My registrations</h2></div></div>
+        <div id="registeredList" class="registered-list"></div>
+      </section>
+
+      <section class="create-section" id="create">
+        <div class="section-heading"><div><span class="eyebrow">BRING PEOPLE TOGETHER</span><h2>Create an event</h2></div></div>
+        <form id="eventForm" class="event-form">
+          <div class="form-intro"><strong>Have an idea for campus?</strong><span>Share it with everyone. Your event will appear in Discover events.</span></div>
+          <div class="form-grid">
+            <label>Event name<input name="title" required maxlength="55" placeholder="e.g. Intro to UI Design"></label>
+            <label>Organising club<input name="club" required maxlength="35" placeholder="e.g. Design Club"></label>
+            <label>Category<select name="category" required><option value="">Choose category</option><option>Technology</option><option>Culture</option><option>Sports</option><option>Workshop</option><option>Music</option></select></label>
+            <label>Date<input name="date" type="date" required></label>
+            <label>Venue<input name="venue" required maxlength="45" placeholder="e.g. Seminar Hall"></label>
+            <label>Available seats<input name="seats" type="number" min="1" max="500" required placeholder="e.g. 80"></label>
+          </div>
+          <label class="full-label">Short description<textarea name="description" rows="3" required maxlength="180" placeholder="Tell students what they can expect..."></textarea></label>
+          <button class="primary-btn" type="submit">Publish event <span>→</span></button>
+          <p class="form-message" id="formMessage" role="status"></p>
+        </form>
+      </section>
+      <footer>Made for campus communities <span>✦</span> CampusConnect</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
